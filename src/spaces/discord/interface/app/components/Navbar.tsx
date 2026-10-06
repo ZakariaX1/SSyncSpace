@@ -1,4 +1,25 @@
-import { ReactNode } from "react"
+import { ReactNode, createElement } from "react"
+import { IconProps, HomeIcon, PlaceholderIcon } from "./Icons"
+
+interface NavElementProps {
+    name: string;
+    icon: string | React.FC<IconProps>;
+    selected: boolean;
+}
+
+export function NavElement({ name, icon, selected }: NavElementProps) {
+    return (
+        <div className={`flex items-center rounded my-1 h-10 ${selected ? 'bg-blue-700' : ''}`}>
+            {
+            typeof icon === 'string' 
+                ? <img className="mr-4 ml-2 size-10" src={icon} alt={`${name} icon`} />
+                : createElement(icon, {className: "mr-4 ml-2 size-10"})
+            }
+            <div>{name}</div>
+        </div>
+    );
+}
+
 
 function ServerSelector({guildId, iconFile}: {guildId: string, iconFile: string}) {
     const imgSrc = (!guildId || !iconFile) 
@@ -22,16 +43,6 @@ function ServerSelector({guildId, iconFile}: {guildId: string, iconFile: string}
     )
 }
 
-function NavElement({name, iconFile, selected}: {name: string, iconFile: string, selected: boolean}) {
-
-    return (
-        <div className={'flex items-center rounded mt-1 mb-1 ' + (selected ? 'bg-blue-700' : '')}>
-            <img className='mr-4 ml-2 size-10' src={iconFile} alt="nav icon"/>
-            <div>{name}</div>
-        </div>
-    )
-}
-
 function NavSection({children}: {children: ReactNode}) {
     return (
         <div className="pt-2 pb-2">
@@ -51,46 +62,46 @@ export default function Navbar() {
             <NavSection>
                 <NavElement
                     name="Home"
-                    iconFile="/notification.webp"
+                    icon={HomeIcon}
                     selected={false}
                 />
                 <NavElement
                     name="Events"
-                    iconFile="/notification.webp"
+                    icon={PlaceholderIcon}
                     selected={true}
                 />
                 <NavElement
                     name="Calendar"
-                    iconFile="/notification.webp"
+                    icon={PlaceholderIcon}
                     selected={false}
                 />
                 <NavElement
                     name="Event Drafts"
-                    iconFile="/notification.webp"
+                    icon={PlaceholderIcon}
                     selected={false}
                 />
                 <NavElement
                     name="Signups"
-                    iconFile="/notification.webp"
+                    icon={PlaceholderIcon}
                     selected={false}
                 />
                 <NavElement
                     name="Analytics"
-                    iconFile="/notification.webp"
+                    icon={PlaceholderIcon}
                     selected={false}
                 />
             </NavSection>
             <NavSection>
                 <NavElement
                     name="Management"
-                    iconFile="/notification.webp"
+                    icon={PlaceholderIcon}
                     selected={false}
                 />
             </NavSection>
             <NavSection>
                 <NavElement
                     name="Settings"
-                    iconFile="/notification.webp"
+                    icon={PlaceholderIcon}
                     selected={false}
                 />
             </NavSection>
