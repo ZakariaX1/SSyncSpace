@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Navbar from "./components/Navbar";
+import { AccountProvider } from "./contexts/AccountContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,11 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col h-full">
-        <Header/>
-        <div className="flex divide-gray-800 divide-x-2 h-full">
-          <Navbar/>
-          {children}
-        </div>
+        <AccountProvider>
+          <Header />
+          <div className="flex divide-gray-800 divide-x-2 h-full">
+            <Navbar />
+            {children}
+          </div>
+        </AccountProvider>
       </body>
     </html>
   );
