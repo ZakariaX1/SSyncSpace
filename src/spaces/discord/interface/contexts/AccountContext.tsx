@@ -7,13 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
-export interface Account {
-  id: string;
-  username: string;
-  avatarUrl?: string;
-  // Don't forget to add shared roles as well
-}
+import { Account } from "@/lib/api/types";
+import { authApi } from "@/lib/api/endpoints/auth";
 
 interface AccountContextType {
   account: Account | null;
@@ -37,26 +32,9 @@ export function AccountProvider({
   useEffect(() => {
     async function loadAccount() {
       try {
-        // const response = await fetch(
-        //   `${process.env.NEXT_PUBLIC_API_URL}/auth/me`,
-        //   { credentials: "include" },
-        // );
-        const response: Account = {
-          id: "377842014290575361",
-          username: "ZakariaX",
-          avatarUrl: "https://cdn.discordapp.com/avatars/377842014290575361/c6fefd5da045b1cfbb9c1b52355656cc.webp"
-        }
-
-        // if (response.ok) {
-        if (true) {
-          // const data = await response.json();
-          // setAccount(data.account);
-          await sleep(1000);
-          const data = response;
-          setAccount(data);
-        } else {
-          setAccount(null);
-        }
+        const data = await authApi.get();
+        await sleep(1000);
+        setAccount(data);
       } catch {
         setAccount(null);
       } finally {
