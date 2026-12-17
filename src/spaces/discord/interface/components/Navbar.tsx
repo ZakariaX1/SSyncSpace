@@ -68,6 +68,7 @@ function NavElement({ name, icon: Icon, selected, href }: NavElementProps) {
   );
 }
 
+// For now a static selector, so far only one is planned
 function ServerSelector({ guildId, iconFile }: { guildId: string, iconFile: string }) {
   const imgSrc = (!guildId || !iconFile)
     ? '/SSyncSpaceStationV5.png'
@@ -93,7 +94,7 @@ function ServerSelector({ guildId, iconFile }: { guildId: string, iconFile: stri
 export default function Navbar() {
   const pathname = usePathname()
   return (
-    <div className='w-92 p-4'>
+    <div className='w-92 p-4 overflow-y-auto h-full'>
       <ServerSelector
         guildId="552953312073220096"
         iconFile="a_42ea27a17616cb9bcf355418065c2770.png"

@@ -50,7 +50,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   [Role.GUEST]: "Guest",
 };
 
-export const EVENT_TAGS_LABELS: Record<EventTag, string> = {
+export const EVENT_TAG_LABELS: Record<EventTag, string> = {
   [EventTag.GAMING]: "Gaming",
   [EventTag.COMMUNITY]: "Community",
   [EventTag.WATCH_PARTY]: "Watch Party",
@@ -59,7 +59,7 @@ export const EVENT_TAGS_LABELS: Record<EventTag, string> = {
   [EventTag.REWARDS]: "Rewards",
 };
 
-export const EVENT_TAGS_ICONS: Record<EventTag, React.FC<IconProps>> = {
+export const EVENT_TAG_ICONS: Record<EventTag, React.FC<IconProps>> = {
   [EventTag.GAMING]: PlaceholderIcon,
   [EventTag.COMMUNITY]: PlaceholderIcon,
   [EventTag.WATCH_PARTY]: PlaceholderIcon,
